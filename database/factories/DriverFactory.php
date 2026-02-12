@@ -17,7 +17,9 @@ class DriverFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => $this->faker->name(),
+            'phone' => $this->faker->phoneNumber(),
+            'exp_sim' => $this->faker->dateTimeBetween('+1 week', '+1 years'),
         ];
     }
 }

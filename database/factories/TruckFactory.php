@@ -17,7 +17,10 @@ class TruckFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'license_plate' => $this->faker->unique()->bothify('B #### ???'),
+            'model' => $this->faker->randomElement(['Isuzu Giga', 'Hino Ranger', 'Mitsubishi Fuso']),
+            'status' => 'available', // Default available untuk mempermudah testing
+            'exp_kir' => $this->faker->dateTimeBetween('+1 week', '+1 year'),
         ];
     }
 }

@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Driver;
+use App\Models\Truck;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +19,12 @@ class TripFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'truck_id' => Truck::factory(),
+            'driver_id' => Driver::factory(),
+            'start_location' => $this->faker->city(),
+            'end_location' => $this->faker->city(),
+            'distance' => $this->faker->numberBetween(50, 500),
+            'trip_date' => $this->faker->dateTimeBetween('-1 month', 'now'),
         ];
     }
 }
