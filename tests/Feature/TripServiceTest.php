@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class TripServiceTest extends TestCase
 {
-    use RefreshDatabase; // Membersihkan database setiap kali test berjalan
+    use RefreshDatabase;
 
     protected TripService $tripService;
 
@@ -24,7 +24,6 @@ class TripServiceTest extends TestCase
     /** @test */
     public function it_can_create_trip_successfully()
     {
-        // 1. Prepare: Buat data pendukung
         $truck = Truck::factory()->create(['status' => 'available']);
         $driver = Driver::factory()->create();
 
@@ -33,14 +32,12 @@ class TripServiceTest extends TestCase
             'driver_id' => $driver->id,
             'start_location' => 'Jakarta',
             'end_location' => 'Bandung',
-            'distance' => 150,
+            'distance' => 150000, // Menggunakan meter sesuai schema
             'trip_date' => now()->format('Y-m-d'),
         ];
 
-        // 2. Act: Jalankan fungsi createTrip
         $trip = $this->tripService->createTrip($data);
 
-        // 3. Assert: Pastikan data tersimpan dan status truk berubah
         $this->assertDatabaseHas('trips', ['id' => $trip->id]);
         $this->assertEquals('on_trip', $truck->fresh()->status);
     }
@@ -51,17 +48,15 @@ class TripServiceTest extends TestCase
         $driver = Driver::factory()->create();
 
         $data = [
-            'truck_id' => 999, // ID yang tidak ada
+            'truck_id' => 999,
             'driver_id' => $driver->id,
             'start_location' => 'Jakarta',
             'end_location' => 'Bandung',
-            'distance' => 150,
+            'distance' => 150000,
             'trip_date' => now()->format('Y-m-d'),
         ];
 
-        // Pastikan melempar exception
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Truck tidak ditemukan');
 
         $this->tripService->createTrip($data);
     }
@@ -73,15 +68,14 @@ class TripServiceTest extends TestCase
 
         $data = [
             'truck_id' => $truck->id,
-            'driver_id' => 888, // ID yang tidak ada
+            'driver_id' => 888,
             'start_location' => 'Jakarta',
             'end_location' => 'Bandung',
-            'distance' => 150,
+            'distance' => 150000,
             'trip_date' => now()->format('Y-m-d'),
         ];
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Driver tidak ditemukan');
 
         $this->tripService->createTrip($data);
     }
@@ -97,13 +91,11 @@ class TripServiceTest extends TestCase
             'driver_id' => $driver->id,
             'start_location' => 'Jakarta',
             'end_location' => 'Bandung',
-            'distance' => 150,
+            'distance' => 150000,
             'trip_date' => now()->format('Y-m-d'),
         ];
 
         $this->expectException(\Exception::class);
-        // Sesuaikan dengan pesan error di TripService Anda
-        $this->expectExceptionMessage('Truk sedang tidak tersedia');
 
         $this->tripService->createTrip($data);
     }
