@@ -23,7 +23,7 @@ class TripFactory extends Factory
             'driver_id' => Driver::factory(),
             'start_location' => $this->faker->city(),
             'end_location' => $this->faker->city(),
-            'distance' => $this->faker->numberBetween(50, 500),
+            'distance' => $this->faker->numberBetween(10000, 500000), // dalam meter sesuai comment migrasimu
             'trip_date' => $this->faker->dateTimeBetween('-1 month', 'now'),
         ];
     }

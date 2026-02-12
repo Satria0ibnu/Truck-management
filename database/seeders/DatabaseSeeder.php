@@ -18,27 +18,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        // Buat 10 Driver
+        // 1. Buat 10 Driver
         Driver::factory(10)->create();
 
-        // Buat 5 Truck dengan status beragam
-        Truck::factory()->create(['status' => 'available', 'model' => 'Isuzu Giga']);
-        Truck::factory()->create(['status' => 'available', 'model' => 'Hino Ranger']);
-        Truck::factory()->create(['status' => 'on_trip', 'model' => 'Mitsubishi Fuso']);
-        Truck::factory()->create(['status' => 'maintenance', 'model' => 'Isuzu Elf']);
-        Truck::factory()->create(['status' => 'available', 'model' => 'Scania R450']);
+        // 2. Buat Truck dengan berbagai status
+        Truck::factory(5)->create(['status' => 'available']);
+        Truck::factory(3)->create(['status' => 'on_trip']);
+        Truck::factory(2)->create(['status' => 'maintenance']);
 
-        // Buat 20 Trip acak menggunakan Truck dan Driver yang sudah ada
-        Trip::factory(20)->create([
-            'truck_id' => Truck::all()->random()->id,
-            'driver_id' => Driver::all()->random()->id,
-        ]);
+        // 3. Buat 20 Trip menggunakan ID yang sudah ada
+        $truckIds = Truck::pluck('id');
+        $driverIds = Driver::pluck('id');
+
+        for ($i = 0; $i < 20; $i++) {
+            Trip::factory()->create([
+                'truck_id' => $truckIds->random(),
+                'driver_id' => $driverIds->random(),
+            ]);
+        }
     }
 }

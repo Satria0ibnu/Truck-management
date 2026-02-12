@@ -19,8 +19,9 @@ class TruckFactory extends Factory
         return [
             'license_plate' => $this->faker->unique()->bothify('B #### ???'),
             'model' => $this->faker->randomElement(['Isuzu Giga', 'Hino Ranger', 'Mitsubishi Fuso']),
-            'status' => 'available', // Default available untuk mempermudah testing
+            'capacity' => $this->faker->numberBetween(5000, 20000), // dalam kg
             'exp_kir' => $this->faker->dateTimeBetween('+1 week', '+1 year'),
+            'status' => 'available',
         ];
     }
 }

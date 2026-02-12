@@ -18,8 +18,9 @@ class DriverFactory extends Factory
     {
         return [
             'name' => $this->faker->name(),
-            'phone' => $this->faker->phoneNumber(),
-            'exp_sim' => $this->faker->dateTimeBetween('+1 week', '+1 years'),
+            'license_number' => $this->faker->unique()->numerify('################'), // 16 digit
+            'exp_sim' => $this->faker->dateTimeBetween('+1 week', '+1 year'),
+            'experience_years' => $this->faker->numberBetween(1, 15),
         ];
     }
 }
